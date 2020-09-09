@@ -19,7 +19,7 @@ abstract class Plugin
     /**
      * Customer data
      *
-     * @var object
+     * @var object|EDD_Customer
      */
     public $customer = null;
 
@@ -28,7 +28,7 @@ abstract class Plugin
      *
      * @return boolean
      */
-    abstract public static function is_plugin_active(): bool;
+    abstract public function is_plugin_active(): bool;
 
     /**
      * Check if customer exist or not
@@ -50,28 +50,6 @@ abstract class Plugin
      * @return array
      */
     abstract public function get_customer(): array;
-
-    /**
-     * Get plugin data
-     *
-     * @param string $key
-     * @return mixed
-     */
-    abstract public function get_plugin_data(string $key = '');
-
-    /**
-     * Update plugin connect information
-     *
-     * @return void
-     */
-    abstract public function connect();
-
-    /**
-     * Update plugin disconnect information
-     *
-     * @return void
-     */
-    abstract public function disconnect();
 
     /**
      * Get the formated amount

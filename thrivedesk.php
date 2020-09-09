@@ -5,7 +5,7 @@
  * Description: Customer Support & Helpdesk Software for WordPress Startups
  * Plugin URI:  https://thrivedesk.io/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
  * Tags:        thrivedesk,
- * Version:     0.0.5
+ * Version:     0.1
  * Author:      ThriveDesk
  * Author URI:  https://profiles.wordpress.org/thrivedesk/
  * Text Domain: thrivedesk
@@ -13,14 +13,14 @@
  * 
  * Requires PHP      : 7.0.0
  * Requires at least : 4.9
- * Tested up to      : 5.5.3
+ * Tested up to      : 5.5
  *
  * ThriveDesk is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * any later version.
  *
- * ThriveDesk is distributed in the hope that it will be useful,
+ * hriveDesk is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
  * GNU General Public License for more details.
@@ -42,7 +42,7 @@ final class ThriveDesk
      *
      * @var string
      */
-    public $version = '0.0.5';
+    public $version = '0.1';
 
     /**
      * The single instance of this class
@@ -101,8 +101,6 @@ final class ThriveDesk
         $this->define('THRIVEDESK_DIR', dirname(__FILE__));
         $this->define('THRIVEDESK_INC_DIR', dirname(__FILE__) . '/includes');
         $this->define('THRIVEDESK_PLUGIN_ASSETS', plugins_url('assets', __FILE__));
-
-        $this->define('THRIVEDESK_APP_URL', 'https://app.thrivedesk.io');
     }
 
     /**

@@ -1,10 +1,10 @@
-=== ThriveDesk - Customer Support & Helpdesk Software for WordPress Startups ===
+=== ThriveDesk - Next Gen Customer Support & Helpdesk Software for WordPress Startups ===
 Contributors: thrivedesk
-Tags: customer support, helpdesk, shared inbox, knowledge base, customer service software, WooCommerce, Easy Digital Downloads, Envato, Slack, webhook
+Tags: customer support software, helpdesk, shared inbox, knowledge base, customer service software, WooCommerce, Easy Digital Downloads, Envato, Slack, webhook
 Requires at least: 4.9
-Tested up to: 5.5.3
+Tested up to: 5.5
 Requires PHP: 7.0.0
-Stable Tag: 0.0.5
+Stable Tag: 0.1
 License: GNU Version 2 or later
 
 Helping WordPress startups thriving customer support through shared inbox, knowledge base and powerful automations.
@@ -27,7 +27,7 @@ ThriveDesk is everything you need to convert, support, and delight your customer
 
 #### Conversation Tagging
 
-#### Roles & Permission
+#### Rolse & Permission
 
 #### Notifications
 
@@ -59,17 +59,6 @@ The easiest way to install ThriveDesk is to search for it via your site’s Dash
 == Screenshots ==
 
 == Changelog ==
-
-= [0.0.5] =
-* Added support for EDD Software License
-
-= [0.0.4] =
-* Added plugin connect and disconnect status
-* Added available integrations page
-* Updated API request validation
-
-= [0.0.3] =
-* Improved API request & response security
 
 = [0.0.1] =
 * Initial release

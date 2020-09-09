@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class ApiResponse
+class Response
 {
     /**
      * Response status
@@ -47,6 +47,13 @@ class ApiResponse
     {
     }
 
+    public function status(bool $status): object
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
     public function status_code(int $status_code): object
     {
         $this->status_code = $status_code;
@@ -70,21 +77,23 @@ class ApiResponse
 
     public function error(int $status_code, string $message = '')
     {
-        return $this->status_code($status_code)->message($message)->send();
+        return $this->status(false)->status_code($status_code)->message($message)->send();
     }
 
-    public function success(int $status_code = 200, array $data = [], string $message = '')
+    public function success(int $status_code, array $data = [], string $message = '')
     {
-        return $this->status_code($status_code)->data($data)->message($message)->send();
+        return $this->status(true)->status_code($status_code)->data($data)->message($message)->send();
     }
 
     public function send(): void
     {
         $response = [
-            'message' => $this->message
+            'status'    => $this->status,
+            'code'      => $this->status_code,
+            'message'    => $this->message
         ];
 
-        if (true === $this->status && $this->data) {
+        if (true === $this->status) {
             $response['data'] = $this->data;
         }
 
