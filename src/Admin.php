@@ -24,9 +24,12 @@ final class Admin
     {
         add_action('admin_menu', [$this, 'admin_menu'], 10);
 
-        add_action('admin_init', [$this, 'process_admin_setting']);
+        add_action('admin_enqueue_scripts', [$this, 'admin_scripts']);
 
         register_activation_hook(THRIVEDESK_FILE, [$this, 'activate']);
+
+        add_action('wp_ajax_thrivedesk_connect_plugin', [$this, 'ajax_connect_plugin']);
+        add_action('wp_ajax_thrivedesk_disconnect_plugin', [$this, 'ajax_disconnect_plugin']);
     }
 
     /**
@@ -69,27 +72,66 @@ final class Admin
         );
     }
 
-    /**
-     * Process save admin setting
-     *
-     * @since 0.0.1
-     * @access public
-     * @return void
-     */
-    public function process_admin_setting()
+    public function admin_scripts()
     {
-        if (!isset($_POST['thrivedesk_save_settings']) || !wp_verify_nonce($_POST['thrivedesk_save_settings'], 'thrivedesk_save_settings')) return;
+        wp_enqueue_style('thrivedesk-admin-style', THRIVEDESK_PLUGIN_ASSETS . '/css/admin.min.css', '', THRIVEDESK_VERSION);
+
+        wp_enqueue_script('thrivedesk-admin-script', THRIVEDESK_PLUGIN_ASSETS . '/js/admin.js', ['jquery'], THRIVEDESK_VERSION);
+
+        wp_localize_script(
+            'thrivedesk-admin-script',
+            'thrivedesk',
+            array('ajax_url' => admin_url('admin-ajax.php'))
+        );
+    }
+
+    public function ajax_connect_plugin()
+    {
+        if (!isset($_POST['data']['plugin']) || !wp_verify_nonce($_POST['data']['nonce'], 'thrivedesk-connect-plugin'))  die;
+
+        $plugin = sanitize_key($_POST['data']['plugin']);
+
+        $api_token = md5(time());
 
         $thrivedesk_options = get_option('thrivedesk_options', []);
+        $thrivedesk_options[$plugin] = $thrivedesk_options[$plugin] ?? [];
+        $thrivedesk_options[$plugin] = [
+            'api_token' => $api_token,
+            'connected' => false,
+        ];
 
-        if (isset($_POST['api_token'])) {
+        update_option('thrivedesk_options', $thrivedesk_options);
 
-            $thrivedesk_options['api_token'] = sanitize_text_field($_POST['api_token']);
+        $hash = base64_encode(json_encode([
+            'store_url'     => get_bloginfo('url'),
+            'api_token'     => $api_token,
+            'cancel_url'    => admin_url('options-general.php?page=thrivedesk-setting&plugin=edd&td-activated=false'),
+            'success_url'   => admin_url('options-general.php?page=thrivedesk-setting&plugin=edd&td-activated=true')
+        ]));
 
-            update_option('thrivedesk_options', $thrivedesk_options);
-        }
+        echo THRIVEDESK_APP_URL . '/apps/' . $plugin . '?connect=' . $hash;
 
-        // TODO: Add admin notice
+        die();
+    }
+
+    public function ajax_disconnect_plugin()
+    {
+        if (!isset($_POST['data']['plugin']) || !wp_verify_nonce($_POST['data']['nonce'], 'thrivedesk-connect-plugin'))  die;
+
+        $plugin = sanitize_key($_POST['data']['plugin']);
+
+        $thrivedesk_options = get_option('thrivedesk_options', []);
+        $thrivedesk_options[$plugin] = $thrivedesk_options[$plugin] ?? [];
+        $thrivedesk_options[$plugin] = [
+            'api_token' => '',
+            'connected' => false,
+        ];
+
+        update_option('thrivedesk_options', $thrivedesk_options);
+
+        echo 1;
+
+        die();
     }
 
     /**
@@ -103,7 +145,6 @@ final class Admin
     {
         $installed = get_option('thrivedesk_installed');
 
-        // If not installed then run installation process
         if (!$installed) {
             // Set installation time
             update_option('thrivedesk_installed', time());
@@ -112,13 +153,7 @@ final class Admin
             update_option('thrivedesk_version', THRIVEDESK_VERSION);
 
             // Create thrivedesk_options
-            if (false == get_option('thrivedesk_options')) add_option('thrivedesk_options', []);
-
-            $thrivedesk_options = get_option('thrivedesk_options', []);
-
-            $options = ['api_token' => ''];
-
-            update_option('thrivedesk_options', array_merge($thrivedesk_options, $options));
+            if (false == get_option('thrivedesk_options')) update_option('thrivedesk_options', []);
         }
     }
 }
