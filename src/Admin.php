@@ -72,10 +72,12 @@ final class Admin
         );
     }
 
-    public function admin_scripts()
+    public function admin_scripts($hook)
     {
-        wp_enqueue_style('thrivedesk-admin-style', THRIVEDESK_PLUGIN_ASSETS . '/css/admin.min.css', '', THRIVEDESK_VERSION);
-
+        if( 'settings_page_thrivedesk-setting' == $hook ){
+			wp_enqueue_style('thrivedesk-admin-style', THRIVEDESK_PLUGIN_ASSETS . '/css/admin.min.css', '', THRIVEDESK_VERSION);	
+		}
+        
         wp_enqueue_script('thrivedesk-admin-script', THRIVEDESK_PLUGIN_ASSETS . '/js/admin.js', ['jquery'], THRIVEDESK_VERSION);
 
         wp_localize_script(
@@ -87,7 +89,7 @@ final class Admin
 
     public function ajax_connect_plugin()
     {
-        if (!isset($_POST['data']['plugin']) || !wp_verify_nonce($_POST['data']['nonce'], 'thrivedesk-connect-plugin'))  die;
+        if (!isset($_POST['data']['plugin']) || !wp_verify_nonce($_POST['data']['nonce'], 'thrivedesk-plugin-action'))  die;
 
         $plugin = sanitize_key($_POST['data']['plugin']);
 
@@ -116,7 +118,7 @@ final class Admin
 
     public function ajax_disconnect_plugin()
     {
-        if (!isset($_POST['data']['plugin']) || !wp_verify_nonce($_POST['data']['nonce'], 'thrivedesk-connect-plugin'))  die;
+        if (!isset($_POST['data']['plugin']) || !wp_verify_nonce($_POST['data']['nonce'], 'thrivedesk-plugin-action'))  die;
 
         $plugin = sanitize_key($_POST['data']['plugin']);
 
