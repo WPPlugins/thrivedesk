@@ -2,17 +2,18 @@
 
 $edd = ThriveDesk\Plugins\EDD::instance();
 $woocommerce = ThriveDesk\Plugins\WooCommerce::instance();
+$fluentcrm = ThriveDesk\Plugins\FluentCRM::instance();
 // $smartpay = ThriveDesk\Plugins\SmartPay::instance();
 
 $plugins = [
     [
-        'namespace' => 'woocommerce',
-        'name'      => __('WooCommerce', 'thrivedesk'),
+        'namespace'     => 'woocommerce',
+        'name'          => __('WooCommerce', 'thrivedesk'),
         'description'   => __('Share purchase data, shipping details and license information realtime with ThriveDesk.'),
-        'image'     => 'woocommerce.png',
+        'image'         => 'woocommerce.png',
         'category'      => 'ecommerce',
-        'installed' => $woocommerce->is_plugin_active(),
-        'connected' => $woocommerce->get_plugin_data('connected'),
+        'installed'     => $woocommerce->is_plugin_active(),
+        'connected'     => $woocommerce->get_plugin_data('connected'),
     ],
     [
         'namespace'     => 'edd',
@@ -22,6 +23,15 @@ $plugins = [
         'category'      => 'ecommerce',
         'installed'     => $edd->is_plugin_active(),
         'connected'     => $edd->get_plugin_data('connected'),
+    ],
+    [
+        'namespace'     => 'fluentcrm',
+        'name'          => __('FluentCRM', 'thrivedesk'),
+        'description'   => __('Sync your contacts and tickets information with ThriveDesk.'),
+        'image'         => 'fluentcrm.png',
+        'category'      => 'crm',
+        'installed'     => $fluentcrm->is_plugin_active(),
+        'connected'     => $fluentcrm->get_plugin_data('connected'),
     ],
     // [
     //     'name'      => __('SmartPay', 'thrivedesk'),
@@ -73,7 +83,7 @@ $nonce = wp_create_nonce('thrivedesk-plugin-action');
     <!-- body  -->
     <div class="px-1.5">
         <div class="mb-4 text-lg"><?php _e('Integrations', 'thrivedesk') ?></div>
-        <div class="sm:grid sm:grid-cols-3 sm:gap-4">
+        <div class="sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-4">
             <?php foreach ($plugins as $plugin) : ?>
             <div class="border rounded-md p-4 bg-white transition hover:shadow-lg">
                 <!-- title  -->
