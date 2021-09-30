@@ -12,20 +12,16 @@ if (!defined('ABSPATH')) {
 
 final class FluentCRM extends Plugin
 {
-    /**
-     * The single instance of this class
-     */
+    /** The single instance of this class */
     private static $instance = null;
 
-    public $create_new_contact = false;
+    public const TYPE_CREATE_CONVERSATION        = 'create_conversation';
+    public const TYPE_DELETE_CONVERSATION        = 'delete_conversation';
+    public const TYPE_FORCE_DELETE_CONVERSATION  = 'force_delete_conversation';
+    public const TYPE_RESTORE_CONVERSATION       = 'restore_conversation';
+    public const TYPE_UPDATE_CONVERSATION_STATUS = 'update_conversation_status';
 
-    public $contact_name = '';
-
-    public $td_conversation = [];
-
-    public const CREATE_CONVERSATION = 'create_conversation';
-    public const DELETE_CONVERSATION = 'delete_conversation';
-    public const UPDATE_CONVERSATION_STATUS = 'update_conversation_status';
+    public const DB_TABLE_TD_CONVERSATION = 'td_conversations';
 
     public function accepted_statuses(): array
     {
@@ -59,14 +55,12 @@ final class FluentCRM extends Plugin
         if (!$this->customer_email) return false;
 
         if (!$this->customer && function_exists('FluentCrmApi')) {
-            $contactApi = FluentCrmApi('contacts');
+            $contactApi     = FluentCrmApi('contacts');
             $this->customer = $contactApi->getContact($this->customer_email);
         }
 
         if (!$this->customer) {
-            if (!$this->create_new_contact) return false;
-
-            $this->createNewContact();
+            return false;
         }
 
         return true;
@@ -80,7 +74,7 @@ final class FluentCRM extends Plugin
      *
      * @return FluentCRM|null
      * @access public
-     * @since 0.7.0
+     * @since  0.7.0
      */
     public static function instance(): ?FluentCRM
     {
@@ -93,9 +87,8 @@ final class FluentCRM extends Plugin
 
     public function connect()
     {
-        $thrivedesk_options = get_option('thrivedesk_options', []);
-        $thrivedesk_options['fluentcrm'] = $thrivedesk_options['fluentcrm'] ?? [];
-
+        $thrivedesk_options                           = get_option('thrivedesk_options', []);
+        $thrivedesk_options['fluentcrm']              = $thrivedesk_options['fluentcrm'] ?? [];
         $thrivedesk_options['fluentcrm']['connected'] = true;
 
         update_option('thrivedesk_options', $thrivedesk_options);
@@ -103,9 +96,8 @@ final class FluentCRM extends Plugin
 
     public function disconnect()
     {
-        $thrivedesk_options = get_option('thrivedesk_options', []);
+        $thrivedesk_options              = get_option('thrivedesk_options', []);
         $thrivedesk_options['fluentcrm'] = $thrivedesk_options['fluentcrm'] ?? [];
-
         $thrivedesk_options['fluentcrm'] = [
             'api_token' => '',
             'connected' => false,
@@ -127,8 +119,7 @@ final class FluentCRM extends Plugin
     public function get_plugin_data(string $key = '')
     {
         $thrivedesk_options = thrivedesk_options();
-
-        $options = $thrivedesk_options['fluentcrm'] ?? [];
+        $options            = $thrivedesk_options['fluentcrm'] ?? [];
 
         return $key ? ($options[$key] ?? '') : $options;
     }
@@ -174,14 +165,14 @@ final class FluentCRM extends Plugin
         if (!$this->customer_email) return [];
 
         if (!$this->customer && function_exists('FluentCrmApi')) {
-            $contactApi = FluentCrmApi('contacts');
+            $contactApi     = FluentCrmApi('contacts');
             $this->customer = $contactApi->getContact($this->customer_email);
         }
 
         $customer_formatted_country = $this->customer->country ?? '';
 
         if (function_exists('FluentCrm')) {
-            $app = FluentCrm();
+            $app       = FluentCrm();
             $countries = $app->applyFilters('fluentcrm-countries', []);
 
             foreach ($countries as $country) {
@@ -195,94 +186,181 @@ final class FluentCRM extends Plugin
         if (!$this->customer->id) return [];
 
         return [
-            'id'                => $this->customer->id ?? '',
-            'first_name'        => $this->customer->first_name ?? '',
-            'last_name'         => $this->customer->last_name ?? '',
-            'email'             => $this->customer->email ?? '',
-            'phone'             => $this->customer->phone ?? '',
-            'status'            => $this->customer->status ? ucfirst($this->customer->status) : '',
-            'contact_type'      => $this->customer->contact_type ? ucfirst($this->customer->contact_type) : '',
-            'tags'              => $this->get_customer_tags(),
-            'lists'             => $this->get_customer_lists(),
-            'photo'             => $this->customer->photo ?? '',
-            'address_line_1'    => $this->customer->address_line_1 ?? '',
-            'address_line_2'    => $this->customer->address_line_2 ?? '',
-            'city'              => $this->customer->city ?? '',
-            'state'             => $this->customer->state ?? '',
-            'postal_code'       => $this->customer->postal_code ?? '',
-            'country'           => $customer_formatted_country ?? '',
-            'date_of_birth'     => $this->customer->date_of_birth ? date('d M Y', strtotime($this->customer->date_of_birth)) : '',
-            'last_activity'     => $this->customer->last_activity ? date('d M Y', strtotime($this->customer->last_activity)) : '',
-            'updated_at'        => $this->customer->updated_at ? date('d M Y', strtotime($this->customer->updated_at)) : '',
-            'created_at'        => $this->customer->created_at ? date('d M Y', strtotime($this->customer->created_at)) : ''
+            'id'             => $this->customer->id ?? '',
+            'first_name'     => $this->customer->first_name ?? '',
+            'last_name'      => $this->customer->last_name ?? '',
+            'email'          => $this->customer->email ?? '',
+            'phone'          => $this->customer->phone ?? '',
+            'status'         => $this->customer->status ? ucfirst($this->customer->status) : '',
+            'contact_type'   => $this->customer->contact_type ? ucfirst($this->customer->contact_type) : '',
+            'tags'           => $this->get_customer_tags(),
+            'lists'          => $this->get_customer_lists(),
+            'photo'          => $this->customer->photo ?? '',
+            'address_line_1' => $this->customer->address_line_1 ?? '',
+            'address_line_2' => $this->customer->address_line_2 ?? '',
+            'city'           => $this->customer->city ?? '',
+            'state'          => $this->customer->state ?? '',
+            'postal_code'    => $this->customer->postal_code ?? '',
+            'country'        => $customer_formatted_country ?? '',
+            'date_of_birth'  => $this->customer->date_of_birth ? date('d M Y', strtotime($this->customer->date_of_birth)) : '',
+            'last_activity'  => $this->customer->last_activity ? date('d M Y', strtotime($this->customer->last_activity)) : '',
+            'updated_at'     => $this->customer->updated_at ? date('d M Y', strtotime($this->customer->updated_at)) : '',
+            'created_at'     => $this->customer->created_at ? date('d M Y', strtotime($this->customer->created_at)) : ''
         ];
     }
 
     /**
      * create new contact
      *
-     * @return void
+     * @param string $contactName
+     *
+     * @return bool
      * @since 0.7.0
      */
-    public function createNewContact(): void
+    public function create_new_contact(string $contactName): bool
     {
         if (function_exists('FluentCrmApi')) {
             $contactApi = FluentCrmApi('contacts');
 
-            $first_name = '';
-            $last_name = '';
+            $contact = $contactApi->getContact($this->customer_email);
 
-            $name_array = explode(" ", trim($this->contact_name));
+            if ($contact) {
+                return true;
+            }
+
+            $first_name = '';
+            $last_name  = '';
+
+            $name_array = explode(" ", trim($contactName));
             if (sizeof($name_array) < 2) {
-                $first_name = trim($this->contact_name);
+                $first_name = trim($contactName);
             } else {
-                $last_name = array_pop($name_array);
+                $last_name  = array_pop($name_array);
                 $first_name = implode(" ", $name_array);
             }
 
             $data = [
-                'email'         => $this->customer_email,
-                'first_name'    => $first_name,
-                'last_name'     => $last_name,
+                'email'      => $this->customer_email,
+                'first_name' => $first_name,
+                'last_name'  => $last_name,
             ];
 
-            $contactApi->createOrUpdate($data);
+            return $contactApi->createOrUpdate($data) ? true : false;
+        }
+        return false;
+    }
+
+
+    /**
+     * sync ThriveDesk conversation with FluentCrm
+     *
+     * @param string $syncType
+     * @param array  $extra
+     *
+     * @since 0.8.4
+     */
+    public function sync_conversation_with_fluentcrm(string $syncType, array $extra = []): void
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . self::DB_TABLE_TD_CONVERSATION;
+
+        switch ($syncType) {
+            case self::TYPE_CREATE_CONVERSATION:
+                $extra['conversation'] && (
+                $wpdb->replace($table_name, $extra['conversation'])
+                );
+
+                $extra['create_new_contact'] && (
+                $this->create_new_contact($extra['contact_name'] ?? '')
+                );
+                break;
+            case self::TYPE_DELETE_CONVERSATION:
+                if (isset($extra['conversation_ids']) && count($extra['conversation_ids'])) {
+                    foreach ($extra['conversation_ids'] as $conversationId) {
+                        $wpdb->update(
+                            $table_name,
+                            array(
+                                'deleted_at' => current_time('mysql'),
+                            ),
+                            array(
+                                'id'       => $conversationId,
+                                'inbox_id' => $extra['inbox_id'] ?? '',
+                            )
+                        );
+                    }
+                }
+                break;
+            case self::TYPE_FORCE_DELETE_CONVERSATION:
+                if (isset($extra['conversation_ids']) && count($extra['conversation_ids'])) {
+                    foreach ($extra['conversation_ids'] as $conversationId) {
+                        $wpdb->delete(
+                            $table_name,
+                            array(
+                                'id'       => $conversationId,
+                                'inbox_id' => $extra['inbox_id'] ?? '',
+                            )
+                        );
+                    }
+                }
+                break;
+            case self::TYPE_RESTORE_CONVERSATION:
+                if (isset($extra['conversation_ids']) && count($extra['conversation_ids'])) {
+                    foreach ($extra['conversation_ids'] as $conversationId) {
+                        $wpdb->update(
+                            $table_name,
+                            array(
+                                'deleted_at' => null,
+                            ),
+                            array(
+                                'id'       => $conversationId,
+                                'inbox_id' => $extra['inbox_id'] ?? '',
+                            )
+                        );
+                    }
+                }
+                break;
+            case self::TYPE_UPDATE_CONVERSATION_STATUS:
+                $extra['status'] && $extra['conversation_id'] && (
+                $wpdb->update(
+                    $table_name,
+                    array(
+                        'status'     => $extra['status'],
+                        'updated_at' => current_time('mysql'),
+                    ),
+                    array(
+                        'id'       => $extra['conversation_id'],
+                        'inbox_id' => $extra['inbox_id'],
+                    )
+                )
+                );
+                break;
         }
     }
 
     /**
-     * ThriveDesk conversation sync handler
+     * Prepare data for FluentCRM api response
      *
-     * @param $sync_type
+     * @return array
      * @since 0.7.0
      */
-    public function syncTypeHandler($sync_type)
+    public function prepare_fluentcrm_data(): array
     {
-        global $wpdb;
-        $table_name = $wpdb->prefix . 'td_conversations';
+        return $this->get_customer();
+    }
 
-        if ($sync_type == self::CREATE_CONVERSATION) {
-            $wpdb->replace(
-                $table_name,
-                $this->td_conversation
-            );
-        } elseif ($sync_type == self::DELETE_CONVERSATION) {
-            $wpdb->delete(
-                $table_name,
-                array(
-                    'id' => $this->td_conversation['id'] ?? '',
-                )
-            );
-        } elseif ($sync_type == self::UPDATE_CONVERSATION_STATUS) {
-            $wpdb->update(
-                $table_name,
-                array(
-                    'status' => $this->td_conversation['status'] ?? '',
-                ),
-                array(
-                    'id' => $this->td_conversation['id'] ?? '',
-                )
-            );
+    /**
+     * Truncate conversation subject and add ending character if necessary
+     *
+     * @param $title
+     *
+     * @return string
+     * @since 0.8.4
+     */
+    public function truncate_string($title): string
+    {
+        if (mb_strwidth($title, 'UTF-8') > 180) {
+            return rtrim(mb_strimwidth($title, 0, 180, '', 'UTF-8')) . '...';
         }
+        return $title;
     }
 }
