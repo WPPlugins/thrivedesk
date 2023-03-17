@@ -1,24 +1,23 @@
-<?php return array (
-  'root' => 
-  array (
-    'pretty_version' => 'dev-develop',
-    'version' => 'dev-develop',
-    'aliases' => 
-    array (
+<?php return array(
+    'root' => array(
+        'name' => 'thrivedesk/wp-plugin',
+        'pretty_version' => 'dev-develop',
+        'version' => 'dev-develop',
+        'reference' => '9987850e317a71d2811d1189bb5b6d0c2ad864b7',
+        'type' => 'library',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => true,
     ),
-    'reference' => '7e8875590b8a788960c5b200740c60199bc5749f',
-    'name' => 'thrivedesk/wp-plugin',
-  ),
-  'versions' => 
-  array (
-    'thrivedesk/wp-plugin' => 
-    array (
-      'pretty_version' => 'dev-develop',
-      'version' => 'dev-develop',
-      'aliases' => 
-      array (
-      ),
-      'reference' => '7e8875590b8a788960c5b200740c60199bc5749f',
+    'versions' => array(
+        'thrivedesk/wp-plugin' => array(
+            'pretty_version' => 'dev-develop',
+            'version' => 'dev-develop',
+            'reference' => '9987850e317a71d2811d1189bb5b6d0c2ad864b7',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
     ),
-  ),
 );

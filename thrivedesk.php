@@ -2,18 +2,18 @@
 
 /**
  * Plugin Name:         ThriveDesk
- * Description:         Live Chat, Helpdesk & Community plugin for WordPress
+ * Description:         Live Chat, Help Desk & Knowledge Base plugin for WordPress
  * Plugin URI:          https://www.thrivedesk.com/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
- * Tags:                live chat, free live chat, community, helpdesk, thrivedesk
- * Version:             0.10.1
+ * Tags:                live chat, helpdesk, free live chat, knowledge base, thrivedesk
+ * Version:             1.0.1
  * Author:              ThriveDesk
  * Author URI:          https://profiles.wordpress.org/thrivedesk/
  * Text Domain:         thrivedesk
  * Domain Path:         languages
  *
- * Requires PHP:        7.1.0
+ * Requires PHP:        5.5
  * Requires at least:   4.9
- * Tested up to:        5.9
+ * Tested up to:        6.1.1
  *
  * ThriveDesk is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,11 +28,14 @@
 
 use ThriveDesk\Admin;
 use ThriveDesk\Api;
+use ThriveDesk\Assistants\Assistant;
 use ThriveDesk\FluentCrmHooks;
 use ThriveDesk\RestRoute;
+use ThriveDesk\Conversations\Conversation;
 
 // Exit if accessed directly.
-if (!defined('ABSPATH')) exit;
+if (! defined('ABSPATH'))
+    exit;
 
 // Includes vendor files.
 require_once __DIR__ . '/vendor/autoload.php';
@@ -44,12 +47,32 @@ final class ThriveDesk
      *
      * @var string
      */
-    public $version = '0.10.1';
+    public $version = '1.0.1';
 
     /**
      * The single instance of this class
      */
     private static $instance = null;
+
+    /**
+     * The API class
+     */
+    public $api = null;
+
+    /**
+     * The FluentCRM hooks class
+     */
+    public $hooks = null;
+
+    /**
+     * The REST route class
+     */
+    public $restroute = null;
+
+    /**
+     * The admin class
+     */
+    public $admin = null;
 
     /**
      * Construct ThriveDesk class.
@@ -73,9 +96,9 @@ final class ThriveDesk
      * @access public
      * @since  0.0.1
      */
-    public static function instance(): object
+    public static function instance() : object
     {
-        if (!isset(self::$instance) && !(self::$instance instanceof ThriveDesk)) {
+        if (! isset(self::$instance) && ! (self::$instance instanceof ThriveDesk)) {
 
             self::$instance = new self();
 
@@ -88,6 +111,9 @@ final class ThriveDesk
             if (is_admin()) {
                 self::$instance->admin = Admin::instance();
             }
+
+            Conversation::instance();
+            Assistant::instance();
         }
 
         return self::$instance;
@@ -100,7 +126,7 @@ final class ThriveDesk
      * @since  0.0.1
      * @access private
      */
-    private function define_constants(): void
+    private function define_constants() : void
     {
         $this->define('THRIVEDESK_VERSION', $this->version);
         $this->define('THRIVEDESK_FILE', __FILE__);
@@ -110,6 +136,7 @@ final class ThriveDesk
         $this->define('THRIVEDESK_PLUGIN_ASSETS_PATH', plugin_dir_path(__FILE__) . 'assets');
         // Url with no ending /
         $this->define('THRIVEDESK_APP_URL', 'https://app.thrivedesk.com');
+        $this->define('THRIVEDESK_API_URL', 'http://api.thrivedesk.com');
         $this->define('THRIVEDESK_DB_TABLE_CONVERSATION', 'td_conversations');
         $this->define('THRIVEDESK_DB_VERSION', 1.2);
         $this->define('OPTION_THRIVEDESK_DB_VERSION', 'td_db_version');
@@ -126,7 +153,7 @@ final class ThriveDesk
      */
     private function define($name, $value)
     {
-        if (!defined($name)) {
+        if (! defined($name)) {
             define($name, $value);
         }
     }
