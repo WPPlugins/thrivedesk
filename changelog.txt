@@ -1,0 +1,480 @@
+*** WooCommerce Extension Changelog ***
+
+2026-12-24 - version 2.7.4
+* fix: Sending a reply from the support portal no longer says it could not be sent when ThriveDesk received it. Since 2.7.0 every reply ended in that message, so some customers may have sent the same reply more than once.
+* fix: Connecting again to the same workspace keeps this site's settings. It used to empty the inbox, the ticket page, the help center, the search options, the business hours, the Support tab on My Account and the pages the assistant is hidden on. If you have connected again on an earlier version, look through the settings once.
+* fix: The page links under the ticket list stay on the Support tab of the WooCommerce My Account page, where they used to open the account dashboard.
+* fix: When ThriveDesk cannot be reached, the portal says that the tickets could not be loaded, where before it read "No tickets yet". Business hours are looked up again after five minutes instead of six hours.
+* fix: Changing the quantity of a product variation, or removing one, from the ThriveDesk inbox now changes the WooCommerce order. Removing any product now also lowers the order total, so check the total of orders you removed a product from on an earlier version.
+* fix: A WooCommerce customer's lifetime value counts all their completed orders, not only those among the latest ten, and the list of products to add to an order holds the 100 newest instead of ten.
+* fix: An Easy Digital Downloads customer who bought a product that has since been deleted shows up in the ThriveDesk inbox again.
+* fix: A contact ThriveDesk creates in FunnelKit Automations keeps the first name, and syncing tickets with FluentCRM and FunnelKit no longer reports an error when it worked.
+
+2026-12-24 - version 2.7.3
+* fix: Changing a setting no longer replaces the API key saved on this site. A browser could fill the saved WordPress password into the hidden API key field, and the next settings change stored that password as the key and disconnected the site. If your site lost its connection this way, connect it again with your API key and change your WordPress password, because the plugin sent it to ThriveDesk in place of the key.
+* fix: "Hide on these pages" for live chat now also works when the address carries tracking parameters such as utm_source or fbclid, and when WordPress is installed in a subfolder. Hidden pages whose address uses a non-Latin script have to be picked once more.
+* fix: When ThriveDesk is slow or cannot be reached, the connection status says so and the plugin tries again, where before it read as not connected. Customers keep the support portal in the meantime, instead of being told that the plan does not include it.
+* fix: "Show business hours on the portal" and the schedule chosen for it are now saved. They used to go back to off after a reload, so tick the box once more if you had turned it on.
+* dev: The build toolchain's dependencies and the release workflow's GitHub Actions have been updated. Neither changes how the plugin behaves.
+
+2026-11-15 - version 2.7.2
+* feat: The plugin screen, the API key screen and the support portal footer carry ThriveDesk's new logo, and the admin menu icon and the wordpress.org listing icon have been refreshed to match.
+* dev: The build toolchain's dependencies and the release workflow's GitHub Actions have been updated. Neither changes how the plugin behaves.
+
+2026-09-07 - version 2.7.1
+* fix: The support portal lists tickets from the inbox this site is set to use, instead of from every inbox on the account.
+* fix: The plugin says so when ThriveDesk stops accepting the API key saved on this site. A revoked or expired key used to keep reading as connected while tickets, the support portal and the assistant quietly stopped loading, with the reason left in the error log. A warning now appears on every admin screen, with a button that goes straight to re-verifying the key.
+* fix: A key ThriveDesk still accepts, but will not let into one particular feature, no longer counts as a broken connection. A site whose plan does not cover something stays connected instead of looking like it has failed altogether.
+* fix: Store requests carrying a true or false setting, such as whether to show shipping details, are no longer rejected as unauthorized. Turning shipping details off now actually leaves them out, where before any value at all switched them on.
+* dev: The wordpress.org listing has been rewritten around the terms people search for, and the build toolchain's development dependencies have been updated. Neither changes how the plugin behaves.
+
+2026-08-30 - version 2.7.0
+* feat: The plugin screen has been rebuilt around four tabs - Overview, Integrations, Live Chat and Portal - so each part of the setup has a place of its own instead of one long page.
+* feat: Settings save as you change them. The Save button is gone, and a change on the Portal tab clears the portal cache for you rather than leaving you to find the button.
+* feat: The plugin screen works before there is an account. Connecting happens on the Overview tab, and everything that needs a connection is shown locked rather than hidden, so you can see what you are about to get.
+* feat: Overview shows your workspace, your plan, and which parts of the ThriveDesk API your key can actually reach - so a feature your plan does not cover is visible here instead of turning out to be missing later.
+* feat: You can disconnect this site from the plugin screen.
+* feat: Business hours from your ThriveDesk workspace can be shown on the portal: a live countdown beside the ticket filters saying whether support is online and how long until that changes, and an announcement when a holiday is on. Both say you can still open a ticket, so nobody is turned away outside hours.
+* feat: Searching can be made compulsory before a ticket is opened. With a ThriveDesk Help Center and some WordPress post types selected, anyone opening a ticket is asked to search first, and the new ticket button stays hidden until they have. The ones who find their answer never open the ticket.
+* feat: The Portal tab names the form plugins already installed on this site and links straight into each one's builder, so building the ticket form does not start with a hunt for the right screen.
+* feat: Your ThriveDesk inbox addresses are shown on the Portal tab with a copy button, beside the field that needs them - that address is what a ticket form has to submit to.
+* feat: The Support tab on the WooCommerce My Account page is set from the Portal tab now, and is only offered once WooCommerce is connected to ThriveDesk. With it on, the portal shortcode is not needed anywhere.
+* feat: The Live Chat tab previews the assistant beside its settings, and switching assistant takes effect without a save.
+* feat: "Hide on these pages" and the portal's content sources are dropdowns that list pages by title rather than by URL.
+* feat: The setup screen has been redesigned, and the IP addresses to allowlist can be copied rather than retyped.
+* fix: Integration categories on the Integrations tab were shipping as untranslated slugs.
+* fix: The plugin can now actually be translated. It pointed at a translations folder that has never existed, never loaded the bundled translations at all, and gave WordPress no path for the JavaScript ones - so every string was marked up correctly and not one of them could have been translated. Translations now live in /languages, where WordPress looks for them.
+* feat: Ships with translations for French, German, Spanish (Spain, Mexico, Argentina, Chile, Colombia and Venezuela), and British and Canadian English. Translations installed from WordPress.org still take precedence over these, so a language pack always wins.
+* dev: A local WordPress bench (scripts/dev.sh) that boots a real site and runs both test suites in Docker, dependency updates across the build toolchain, translation sniffs enforced across the whole plugin rather than the fraction of it the formatting ruleset reaches, and the test suite grown to 429 tests covering every change above. None of it ships in the plugin.
+
+2026-08-06 - version 2.6.0
+* fix: Connecting a store, and loading customer and order details inside a conversation, keep working when another plugin on the site adds its own parameters to the page URL. Product filter plugins such as HUSKY/WOOF, along with caching, analytics, or multilingual plugins, previously made the store reject these requests as unauthorized.
+* fix: The customer portal's ticket list is scoped to the customer viewing it. A crafted page link could previously make the site ask ThriveDesk for someone else's tickets and show them to whoever was logged in.
+* fix: Replying from the portal checks the ticket id before contacting ThriveDesk, so a crafted id can no longer point that request somewhere else.
+* fix: A ticket's messages are cached per customer, so a ticket someone else just opened is no longer shown to whoever asks for it by id. Sending a reply clears only your own cached copy instead of every customer's.
+* fix: The portal's reload button refreshes the page of your own ticket list you are looking at, instead of clearing every customer's cached view, and now actually returns fresh tickets rather than the cached ones.
+* fix: Order actions taken from a ThriveDesk ticket (status change, subscription cancel, quantity change, coupon, add or remove item) now verify the order belongs to the customer on that ticket before changing anything.
+* fix: Store requests are rejected when the integration has no API token or has not finished connecting, so a half-connected or disconnected store can no longer be driven.
+* fix: The connect token is generated from a cryptographic random source instead of a hashed timestamp.
+* fix: The settings screen's background requests (system info, inbox list, assistant list, portal check, connect, disconnect, API key verify) require an administrator instead of any logged-in user.
+* fix: The conversation sync writes only the fields it owns. Anything else in the payload is dropped instead of reaching the database.
+* fix: Deactivating the plugin keeps your settings. Only deleting it removes the conversations table and the plugin's options.
+* fix: Activating with WP-CLI creates the conversations table. Before this, activation only completed from the dashboard.
+* fix: Schema changes shipped in an update apply on load, so stores that never re-activate are no longer left on an old schema.
+* fix: Doc search on the customer portal returns published content only and caps its result set.
+* fix: The API key, the connect nonce, and full API responses are no longer written to the PHP error log.
+* fix: The assistant snippet escapes the logged-in user's display name and email before writing them into the page.
+* fix: Knowledge base requests use the API key they are given instead of falling back to the stored one.
+* fix: Setting an order line to a quantity of zero or less returns a clear error instead of silently doing nothing.
+* fix: The FluentCRM ticket list shows each conversation's stored submission time.
+* fix: A saved API key keeps working after the site moves to a new domain. The plugin re-checks the key it already has instead of sending you back through the connect screen, and a network or server hiccup no longer marks a working key as invalid.
+* fix: An unexpected reply from the API (an error page from a proxy, an empty body) no longer breaks the settings screen.
+* dev: Removed the unused SmartPay integration and the confetti animation dependency. Hooks/ and database/ are linted under the full WordPress coding standard, and the suite covers every change above.
+
+2026-07-05 - version 2.5.0
+* feat: Cancelling or fully refunding an order from a ThriveDesk ticket now cancels the related subscription, so recurring billing actually stops. Works with both WooCommerce Subscriptions and WPSubscription (the "Subscription for WooCommerce" plugin).
+* feat: Fully refunding a renewal order cancels the subscription it belongs to. Cancelling a single renewal order leaves the subscription running, so one skipped invoice never kills a customer's plan.
+* fix: Order status updates from ThriveDesk resolve custom order numbers now (WebToffee, SkyVerge, Tyche and friends). Before this the update reported success while changing nothing on stores with custom numbering, and a miss now returns a proper 404 instead of a blind success.
+* fix: ThriveDesk API requests are processed on wp_loaded instead of init. Running inside init could fatal mid-request on stores where another plugin (WooCommerce Subscriptions among them) had not finished its own setup yet.
+* dev: CI provisions WooCommerce and WPSubscription so the integration tests for both run on every build instead of skipping. WooCommerce Subscriptions is exercised through a lightweight test double since the extension can't be redistributed.
+
+2026-07-01 - version 2.4.2
+* improve: Dropped the right-side ticket-details panel from the conversation view. It just repeated what's already in the header (status, ticket ID, last update, message count), so the thread runs full-width now.
+
+2026-07-01 - version 2.4.1
+* fix: Support tab under My Account stopped throwing 404s on freshly enabled installs. No more "save permalinks" workaround.
+* fix: Portal pagination was rendering the literal `&laquo;` / `&raquo;` text on the page. Styled the disabled prev/next/ellipsis buttons to match the page numbers too.
+* fix: Portal layout was ignoring the narrow My Account column and squashing everything. It now adapts to whatever width it actually gets.
+* fix: On stacked layouts the ticket-details panel sits above the conversation again instead of getting shoved into a sliver beside it.
+* fix: Customer avatars fall back to initials when there's no Gravatar (the default silhouette was unsettling).
+* fix: "Back to tickets" takes you to the Support tab list again, not the main My Account dashboard.
+* dev: PHPUnit suite runs in CI on PHP 7.4 (our min-supported version), with a hard 7.4 compat gate and regression coverage for the portal fixes above.
+
+2026-06-29 - version 2.4.0
+* feat: Full translation support. The customer portal, WooCommerce "Support" tab, admin settings screens, and in-page dialogs all go through the `thrivedesk` text domain now.
+* fix: Status labels (Active/Pending/Closed), "3 months ago"-style timestamps, and the portal prev/next pagination honor the site language instead of staying English.
+* fix: Settings-page hint about setting up the ticket form wasn't translatable at all. The text domain was being passed to the wrong function. Now it actually translates.
+* dev: Added PHPUnit coverage for the i18n helpers in English, French, Spanish, German, Arabic, and the Russian-style multi-form plural rules.
+
+2026-06-28 - version 2.3.1
+* fix: WooCommerce order status no longer returns a different order than the one the customer asked for (resolves issue #167, "Lynne's bug")
+* fix: Compatibility with Sequential Order Numbers for WooCommerce (WebToffee), Tyche Custom Order Numbers, SkyVerge Sequential Order Numbers, and Sequential Order Numbers Pro custom order numbers now resolve to the right internal order
+* fix: A customer can no longer retrieve another customer's order by guessing an order number (ownership check on resolved order)
+* fix: HPOS-only WooCommerce installs are now supported (the resolver checks wp_wc_orders_meta in addition to wp_postmeta)
+* fix: Search modal in the helpdesk portal now renders KB and WordPress search results correctly
+* fix: WordPress REST search endpoint resolves whether or not pretty permalinks are enabled (uses ?rest_route= form)
+* fix: Locked "Create ticket" button no longer renders as a broken link when no ticket page is configured
+* improve: Search modal loading spinner moved into the dialog body for clearer in-flight feedback
+* improve: Modal header and loading label now use the same system font stack as the rest of the dialog
+* dev: PHPUnit regression tests for the order status resolver
+
+2026-06-24 - version 2.3.0
+* improve: Redesigned the WPPortal conversation experience with a cleaner conversations list and conversation details layout
+* improve: More reliable asset cache-busting for portal styles and scripts
+* security: Hardened URL output escaping across portal templates
+* fix: WooCommerce order items no longer trigger a warning when a product image/thumbnail is missing
+* dev: Assistant host is now configurable via the THRIVEDESK_ASSISTANT_URL constant
+* dev: Added WordPress Coding Standards (phpcs) ruleset and PHPUnit test scaffold
+
+2026-04-22 - version 2.2.0
+* feat: Improved ticket submission experience with a cleaner and more intuitive settings interface
+* feat: Added smarter conditional modal triggers for better control during ticket creation
+* improve: Subscription details now visible inside AIP Integratins
+* fix: Fixed styling conflicts by properly scoping Tailwind classes
+* fix: Resolved layout issues by restructuring admin elements under a unified root
+* style: Optimized manual styles for better stability and rendering
+
+
+2026-03-10 - version 2.1.7
+* improve: Plugin info updated on readme.txt file
+
+2026-03-10 - version 2.1.6
+* fix: Cache-clear operation with request validation and user permission
+
+2025-08-29 - version 2.1.5
+* fix: PHP Warning for dates
+* fix: Search result object object error
+* fix: Link fixed for docs
+
+2025-08-29 - version 2.1.4
+* Fixed: License activation "Unauthorized" error by adding missing nonce parameter
+* Fixed: Admin page routing to properly show settings after API verification
+* Enhanced: Updated all components to use unified settings system
+* Enhanced: Improved backward compatibility for existing installations
+* Enhanced: Improved error handling and security logging
+
+2025-08-28 - version 2.1.3
+* Added: Reload Tickets button for refreshing conversation data and clearing cache
+* Added: Dynamic asset versioning from mix-manifest.json for proper cache busting
+* Fixed: Conversation loading issues with proper UUID handling
+* Improved: Asset loading with automatic version hash detection
+* Security: Enhanced nonce verification for AJAX requests
+* Performance: Optimized cache management and API request handling
+
+2025-08-25 - version 2.1.2
+* Fixed: Post sync checkboxes not saving properly due to data processing issue
+* Fixed: Array data corruption during sanitization in form submission
+* Fixed: Cache not being cleared after saving settings
+* Added: Proper nonce verification for form security
+* Improved: Data sanitization to handle arrays and strings separately
+* Security: Enhanced form submission with proper nonce validation and user capability checks
+
+2025-08-20 - version 2.1.1
+* Fixed: Portal permission fixed.
+* Fixed: Nonce validation error.
+
+2025-08-15 - version 2.1.0
+* Added: Comprehensive external services documentation in readme for ThriveDesk API, App, Documentation, and MediaDelivery services
+* Added: ABSPATH checks to all view files to prevent direct file access
+* Improved: Replaced _e with esc_html_e where appropriate for better output escaping
+* Improved: Replaced json_encode with wp_json_encode for WordPress compatibility
+* Improved: Added proper output escaping (esc_url, esc_html, esc_attr, wp_kses_post) throughout templates
+* Security: Enhanced data sanitization and XSS prevention measures
+* Compliance: All WordPress.org plugin review issues addressed according to WordPress coding standards
+* Fixed: GPL-compatible license declaration in plugin header and readme
+* Fixed: Domain Path header to start with forward slash and created languages directory
+* Fixed: Replaced PHP short tags with full tags and proper escaping functions
+* Fixed: Removed non-permitted files (scripts/release.sh)
+* Fixed: Moved remote images to local assets directory to comply with WordPress.org guidelines
+* Fixed: Internationalization issues - corrected text domain from 'wp-thrivedesk' to 'thrivedesk', used string literals instead of variables
+* Fixed: Proper sanitization, validation and escaping throughout codebase using WordPress functions
+* Fixed: Unsafe SQL calls replaced with wpdb prepare statements for better security
+* Fixed: Limited readme tags to 5 maximum and shortened description to meet WordPress.org requirements
+* Fixed: Nonce verification with proper sanitization using sanitize_text_field and wp_unslash
+
+
+2025-08-10 - version 2.0.12
+
+* Fixed - Plugin name for Copyright issue
+* Improved - Merged code quality fix.
+
+2025-08-10 - version 2.0.11
+
+* WooCommerce store changelog support
+
+
+2025-02-13 - version 2.0.10
+
+* Fixed - Updated admin styles for WP notifications
+
+2025-02-10 - version 2.0.9
+
+* Updated - Application connection with organization
+* Fixed - App connection with organization
+
+2024-11-12 - version 2.0.8
+
+* Fixed - Unable to install app due to incorrect organization mapping
+* Fixed - Made system info update fully functional (non-event based)
+* Added - Ability to change organization during connection
+
+2024-10-20 - version 2.0.7
+
+* Fixed - Critical security issue (XSS token vulnerability)
+
+2024-09-29 - version 2.0.6
+
+* Fixed - Event exposure issue (Note)
+
+2024-09-28 - version 2.0.5
+
+* Fixed - System info mismatch
+
+2024-05-16 - version 2.0.4
+
+* Fixed - FunnelKit plugin identifier
+* Added - Assistant visibility control
+* Added - Organization info on dashboard
+* Added - Organization validation
+
+2024-04-01 - version 2.0.3
+
+* Fixed - WooCommerce product data missing issue
+* Fixed - FunnelKit namespace issue
+
+2024-03-13 - version 2.0.2
+
+* Updated - Enhanced WooCommerce integration
+
+2024-03-11 - version 2.0.1
+
+* Updated - Modal UI
+* Fixed - Infinite search loading
+* Fixed - Knowledge warnings
+
+2024-03-01 - version 2.0.0
+
+* Added - Optimized connection process with ThriveDesk
+* Added - Knowledge base integration on portal page
+* Added - Dedicated portal page
+* Updated - Reorganized dashboard UI and settings
+
+2023-12-18 - version 1.2.4
+
+* Added - Plugin moved to main menu
+
+2023-12-01 - version 1.2.3
+
+* Added - WooCommerce custom order status support
+
+2023-11-15 - version 1.2.2
+
+* Updated - Assets
+
+2023-11-01 - version 1.2.1
+
+* Added - WooCommerce custom order ID support
+* Added - WooCommerce AfterShip plugin support
+
+2023-10-10 - version 1.2.0
+
+* Fixed - User data conflict
+* Fixed - Portal page caching
+* Fixed - API key verification state
+* Updated - Portal page UI for theme compatibility
+
+2023-08-18 - version 1.1.4
+
+* Fixed - EDD order overview issue
+* Updated - WooCommerce shipping details warning
+
+2023-07-10 - version 1.1.3
+
+* Fixed - Portal access issue
+* Updated - New plans for WPPortal
+
+2023-06-18 - version 1.1.2
+
+* Fixed - Token authentication 2.0
+* Updated - Warning messages
+* Updated - Error handling
+
+2023-06-01 - version 1.1.1
+
+* Added - Support tab on WooCommerce my account page
+* Fixed - Token verification issue
+* Updated - Routing
+
+2023-05-10 - version 1.1.0
+
+* Updated - WooCommerce Integration V2
+
+2023-04-12 - version 1.0.18
+
+* Fixed - Revert pro plan
+
+2023-04-01 - version 1.0.17
+
+* Updated - Starter plan support
+
+2023-03-25 - version 1.0.16
+
+* Updated - New plan added
+
+2023-03-10 - version 1.0.15
+
+* Updated - ThriveDesk plan list for Portal
+
+2023-02-14 - version 1.0.14
+
+* Added - Permission check for migration script
+
+2023-01-28 - version 1.0.13
+
+* Updated - Migration script
+
+2023-01-10 - version 1.0.12
+
+* Fixed - Legacy post type support for WPPostSync
+
+2022-12-20 - version 1.0.11
+
+* Updated - ThriveDesk plan list
+
+2022-12-05 - version 1.0.10
+
+* Fixed - Portal feature availability issue
+
+2022-11-18 - version 1.0.9
+
+* Updated - Admin layout
+* Added - Gravatar support for conversations
+* Fixed - Knowledge base filtering
+* Fixed - Style issues and minor bugs
+
+2022-11-01 - version 1.0.8
+
+* Added - Translation file
+* Added - RTL support
+
+2022-10-20 - version 1.0.7
+
+* Added - Footer credit on conversation page
+* Fixed - WP footer overlap on portal settings
+* Fixed - UTF-8 email parsing issue
+
+2022-10-05 - version 1.0.6
+
+* Fixed - Unable to deselect assistant
+* Fixed - Conversations not fetched from API
+* Updated - No ticket message
+
+2022-09-22 - version 1.0.5
+
+* Added - WP Post Sync option in settings
+
+2022-09-08 - version 1.0.4
+
+* Added - Caching for performance
+* Fixed - Blank portal area after verification
+* Fixed - Search provider bug
+* Fixed - Style/script loading issue
+
+2022-08-25 - version 1.0.3
+
+* Fixed - Undefined variable error
+* Improved - API error handling
+
+2022-08-10 - version 1.0.2
+
+* Fixed - Conversation details display issue
+
+2022-07-28 - version 1.0.1
+
+* Updated - Deployment image
+
+2022-07-15 - version 1.0.0
+
+* New - WordPress portal with real-time KB search
+* New - Improved UI and features
+
+2022-06-01 - version 0.10.1
+
+* Updated - Readme workflow
+
+2022-05-15 - version 0.10.0
+
+* New - Guest order sync
+* Improved - Customer, product, and shipping details
+
+2022-04-10 - version 0.9.8
+
+* Stable release
+
+2022-03-25 - version 0.9.7
+
+* Updated - ThriveDesk app URL
+
+2022-03-10 - version 0.9.6
+
+* Improved - Security and performance
+
+2022-02-20 - version 0.9.5
+
+* Tested - Compatibility with WP 5.9
+
+2022-02-05 - version 0.9.4
+
+* Fixed - Autonami lists/tags info
+
+2022-01-18 - version 0.9.3
+
+* Added - EDD customer info
+* Fixed - Code formatting
+
+2022-01-01 - version 0.9.2
+
+* Fixed - REST route warning
+* Improved - REST route call
+
+2021-12-10 - version 0.9.1
+
+* Fixed - Database migration bug
+
+2021-11-25 - version 0.9.0
+
+* New - Autonami integration
+* New - WooCommerce order status check
+* Improved - FluentCRM integration
+
+2021-10-20 - version 0.8.3
+
+* Fixed - WP Post Sync UI issues
+
+2021-09-30 - version 0.8.0
+
+* New - WP Post Sync integration
+* Improved - API request security
+
+2021-08-15 - version 0.7.0
+
+* New - FluentCRM integration
+* Fixed - Minor typos
+
+2021-07-10 - version 0.6.2
+
+* Fixed - ThriveDesk connection error
+* Fixed - Link color override
+
+2021-06-20 - version 0.6.0
+
+* New - Plugin design and WooCommerce integration
+* New - WooCommerce Software License support
+* Fixed - EDD issues
+
+2021-05-05 - version 0.0.5
+
+* Added - EDD Software License support
+
+2021-04-10 - version 0.0.4
+
+* Added - Connect/disconnect status, integrations page
+* Updated - API validation
+
+2021-03-20 - version 0.0.3
+
+* Improved - API request/response security
+
+2021-02-15 - version 0.0.1
+
+* Initial release (Sep 9, 2020)

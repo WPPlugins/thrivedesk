@@ -4,21 +4,17 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit61ac37121bc927c3837fa0a0819ce1b8
+class ComposerStaticInit1c143779ec64cbb1b64d021eb66c0ca0
 {
-    public static $files = array (
-        'ebd5bf7eab28e7ce2c656939229f46d8' => __DIR__ . '/../..' . '/includes/helper.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
-        'T' => 
+        'T' =>
         array (
             'ThriveDesk\\' => 11,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'ThriveDesk\\' => 
+        'ThriveDesk\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
             1 => __DIR__ . '/../..' . '/src/Abstracts',
@@ -28,14 +24,36 @@ class ComposerStaticInit61ac37121bc927c3837fa0a0819ce1b8
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'ThriveDesk\\Admin' => __DIR__ . '/../..' . '/src/Admin.php',
+        'ThriveDesk\\Api' => __DIR__ . '/../..' . '/src/Api.php',
+        'ThriveDesk\\Api\\ApiResponse' => __DIR__ . '/../..' . '/src/Api/ApiResponse.php',
+        'ThriveDesk\\Assistants\\Assistant' => __DIR__ . '/../..' . '/src/Assistants/Assistant.php',
+        'ThriveDesk\\Conversations\\Conversation' => __DIR__ . '/../..' . '/src/Conversations/Conversation.php',
+        'ThriveDesk\\Data\\ConversationSyncData' => __DIR__ . '/../..' . '/src/Data/ConversationSyncData.php',
+        'ThriveDesk\\FluentCrmHooks' => __DIR__ . '/../..' . '/Hooks/FluentCrmHooks.php',
+        'ThriveDesk\\Inboxes\\Inbox' => __DIR__ . '/../..' . '/src/Inboxes/Inbox.php',
+        'ThriveDesk\\KnowledgeBase\\KnowledgeBase' => __DIR__ . '/../..' . '/src/KnowledgeBase/KnowledgeBase.php',
+        'ThriveDesk\\Plugin' => __DIR__ . '/../..' . '/src/Abstracts/Plugin.php',
+        'ThriveDesk\\Plugins\\Autonami' => __DIR__ . '/../..' . '/src/Plugins/Autonami.php',
+        'ThriveDesk\\Plugins\\EDD' => __DIR__ . '/../..' . '/src/Plugins/EDD.php',
+        'ThriveDesk\\Plugins\\FluentCRM' => __DIR__ . '/../..' . '/src/Plugins/FluentCRM.php',
+        'ThriveDesk\\Plugins\\WPPostSync' => __DIR__ . '/../..' . '/src/Plugins/WPPostSync.php',
+        'ThriveDesk\\Plugins\\WooCommerce' => __DIR__ . '/../..' . '/src/Plugins/WooCommerce.php',
+        'ThriveDesk\\Portal\\UserAccountPages' => __DIR__ . '/../..' . '/src/Portal/UserAccountPages.php',
+        'ThriveDesk\\RestRoute' => __DIR__ . '/../..' . '/src/RestRoute.php',
+        'ThriveDesk\\Services\\BusinessHoursService' => __DIR__ . '/../..' . '/src/Services/BusinessHoursService.php',
+        'ThriveDesk\\Services\\ConnectionState' => __DIR__ . '/../..' . '/src/Services/ConnectionState.php',
+        'ThriveDesk\\Services\\PortalService' => __DIR__ . '/../..' . '/src/Services/PortalService.php',
+        'ThriveDesk\\Services\\TDApiService' => __DIR__ . '/../..' . '/src/Services/TDApiService.php',
+        'ThriveDesk\\Services\\WorkspaceService' => __DIR__ . '/../..' . '/src/Services/WorkspaceService.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit61ac37121bc927c3837fa0a0819ce1b8::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit61ac37121bc927c3837fa0a0819ce1b8::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit61ac37121bc927c3837fa0a0819ce1b8::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1c143779ec64cbb1b64d021eb66c0ca0::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1c143779ec64cbb1b64d021eb66c0ca0::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit1c143779ec64cbb1b64d021eb66c0ca0::$classMap;
 
         }, null, ClassLoader::class);
     }

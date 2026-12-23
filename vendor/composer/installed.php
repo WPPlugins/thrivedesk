@@ -1,19 +1,19 @@
 <?php return array(
     'root' => array(
         'name' => 'thrivedesk/wp-plugin',
-        'pretty_version' => 'v1.2.2',
-        'version' => '1.2.2.0',
-        'reference' => '38772f348669197c26bf3786b5868fa09dba17d3',
+        'pretty_version' => 'v2.7.4',
+        'version' => '2.7.4.0',
+        'reference' => '89757840f1579f86fe5b1007495b89b6fa2b7110',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'thrivedesk/wp-plugin' => array(
-            'pretty_version' => 'v1.2.2',
-            'version' => '1.2.2.0',
-            'reference' => '38772f348669197c26bf3786b5868fa09dba17d3',
+            'pretty_version' => 'v2.7.4',
+            'version' => '2.7.4.0',
+            'reference' => '89757840f1579f86fe5b1007495b89b6fa2b7110',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
